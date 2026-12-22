@@ -13,11 +13,22 @@ const PILES = {
 };
 const pile = (tab) => Object.values(S.jobs).filter(PILES[tab].pick).sort(PILES[tab].sort);
 
+const shown = {}; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function num(key, to, cls, label) {
+  const out = h('span', {}); const from = calm ? to : (shown[key] ?? 0); const t0 = performance.now(); const ms = Math.abs(to - from) > 40 ? 700 : 350;
+  const tick = (t) => { if (!out.isConnected && t !== t0) return; const k = Math.max(0, Math.min(1, (t - t0) / ms)); const v = Math.round(from + (to - from) * (1 - (1 - k) ** 3)); shown[key] = v; out.textContent = fmt(v); if (k < 1) requestAnimationFrame(tick); };
+  out.textContent = fmt(from); if (from !== to) requestAnimationFrame(tick); else shown[key] = to;
+  return h('div', { class: `n ${cls}` }, out, h('small', {}, label));
+}
 function drawRun() {
   const run = $('#run'); const sc = S.scan; const bar = $('#bar');
   if (S.progress) {
-    bar.hidden = false; bar.firstElementChild.style.width = `${Math.round(100 * S.progress.done / Math.max(1, S.progress.total))}%`;
-    run.replaceChildren(h('div', { class: 'n' }, `Reading company ${fmt(Math.min(S.progress.done + 1, S.progress.total))}`, h('small', {}, `of ${fmt(S.progress.total)}`)));
+    const p = S.progress;
+    bar.hidden = false; bar.firstElementChild.style.width = `${Math.round(100 * p.done / Math.max(1, p.total))}%`;
+    run.replaceChildren(
+      num('checked', p.checked || 0, '', 'listings read so far'),
+      num('matched', p.matched || 0, '', 'match your roles'),
+      h('div', { class: 'when' }, `Reading the job feed of company ${fmt(Math.min(p.done + 1, p.total))} of ${fmt(p.total)}.`));
     return;
   }
   bar.hidden = true;
@@ -26,10 +37,10 @@ function drawRun() {
   const fresh = pile('today').filter((j) => j.status === 'new').length;
   const when = new Date(sc.finishedAt); const sameDay = sc.day === today();
   run.replaceChildren(
-    h('div', { class: 'n' }, fmt(sc.checked), h('small', {}, 'listings checked')),
-    h('div', { class: 'n gone' }, fmt(sc.closed), h('small', {}, 'of your cards closed')),
-    h('div', { class: 'n new' }, fmt(fresh), h('small', {}, 'fresh for today')),
-    h('div', { class: 'when' }, `Last scan ${sameDay ? 'today' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} at ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. ${fmt(sc.boardsOk)} of ${fmt(sc.boards)} companies answered. ${fmt(pile('matches').length)} listings match your roles.`),
+    num('checked', sc.checked, '', 'listings checked'),
+    num('matched', pile('matches').length, '', 'match your roles'),
+    num('fresh', fresh, 'new', 'fresh for today'),
+    h('div', { class: 'when' }, `Last scan ${sameDay ? 'today' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} at ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. ${fmt(sc.boardsOk)} of ${fmt(sc.boards)} companies answered.${sc.closed ? ` ${fmt(sc.closed)} of your cards closed since the scan before.` : ''}`),
   );
 }
 
@@ -58,7 +69,9 @@ function tabLabel(j) {
 function card(j) {
   const [label, tone] = tabLabel(j); const note = noteFor(S.blur ? { ...j, company: 'your company' } : j, S.profile);
   const have = Number(S.profile.years) || null;
-  const gapBits = [j.gaps?.slice(0, 5).join(', '), j.asksYears ? `asks ${j.asksYears}+ years${have ? `, you have ${have}` : ''}` : ''].filter(Boolean);
+  const yearsMet = j.asksYears && have && have >= j.asksYears;
+  const gapBits = [j.gaps?.slice(0, 5).join(', '), j.asksYears && !yearsMet ? `asks ${j.asksYears}+ years${have ? `, you have ${have}` : ''}` : ''].filter(Boolean);
+  const fitBits = [j.fits?.slice(0, 7).join(', '), yearsMet ? `asks ${j.asksYears}+ years, you have ${have}` : ''].filter(Boolean);
   const act = (text, fn) => h('button', { class: 'link', type: 'button', onclick: fn }, text);
   return h('article', { class: 'card' },
     h('div', { class: `tab ${tone}` }, label),
@@ -66,7 +79,7 @@ function card(j) {
     h('p', { class: 'org' }, h('b', { class: 'co' }, j.company), j.location ? ` · ${j.location}` : '', ` · posted ${ago(j.postedAt)}`),
     h('div', { class: 'rows' },
       j.desc
-        ? [h('div', { class: 'row fit' }, h('b', {}, 'Fits'), h('span', {}, j.fits?.length ? j.fits.slice(0, 7).join(', ') : 'Nothing from your CV is named in this posting.')),
+        ? [h('div', { class: 'row fit' }, h('b', {}, 'Fits'), h('span', {}, fitBits.length ? fitBits.join(' · ') : 'Nothing from your CV is named in this posting.')),
           gapBits.length ? h('div', { class: 'row gap' }, h('b', {}, 'Gap'), h('span', {}, gapBits.join(' · '))) : null]
         : h('div', { class: 'row gap' }, h('b', {}, 'Fits'), h('span', {}, 'This feed gave no description. Open the posting to read it.'))),
     h('div', { class: 'note' }, h('small', {}, note ? 'Your note, ready to paste' : 'No note yet'), h('p', {}, note || 'Add a short pitch in Setup and it shows here on every card.')),
@@ -89,7 +102,8 @@ function drawStage(list) {
   if (j) { stage.replaceChildren(card(j)); return; }
   const setup = !(S.prefs.titles || []).length;
   const box = h('div', { class: 'empty' });
-  if (setup) box.append(h('b', {}, 'Tell Job Deck what you are looking for'), 'Two minutes: the roles you want, the places you accept, and your details for the forms.', h('a', { class: 'btn go', href: 'setup.html' }, 'Start setup'));
+  if (S.progress) box.append(h('b', {}, 'Reading the job feeds'), 'Your cards land here when the scan ends. About half a minute.');
+  else if (setup) box.append(h('b', {}, 'Tell Job Deck what you are looking for'), 'Two minutes: the roles you want, the places you accept, and your details for the forms.', h('a', { class: 'btn go', href: 'setup.html' }, 'Start setup'));
   else if (!S.scan) box.append(h('b', {}, 'Ready for the first scan'), 'It reads the public job feeds of the companies on your list. About a minute.', h('button', { class: 'btn go', type: 'button', onclick: runScan }, 'Scan now'));
   else if (S.tab === 'today') box.append(h('b', {}, list.length ? 'Pick a card' : 'Today\u2019s cards are done'), `${fmt(pile('matches').filter((x) => !x.day).length)} more listings match your roles.`, h('button', { class: 'btn go', type: 'button', onclick: async () => { const r = await send('dealMore'); toast(r.dealt ? `${r.dealt} more cards dealt.` : 'No more matches right now.'); } }, 'Deal me more'));
   else box.append(h('b', {}, 'Nothing here yet'), { matches: 'Matches fill up after a scan.', saved: 'Cards you save or open land here.', applied: 'Press "I applied" on a card after you submit the form.', closed: 'Postings that close, and cards you skip, land here.' }[S.tab]);

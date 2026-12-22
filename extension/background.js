@@ -91,7 +91,7 @@ async function scan() {
         }
       } catch (e) { stats.failed.push(b.name || b.token); }
       done++;
-      if (done % 6 === 0 || done === boards.length) await set({ progress: { done, total: boards.length } });   // also keeps this worker awake
+      if (done % 3 === 0 || done === boards.length) await set({ progress: { done, total: boards.length, checked: stats.checked, matched: stats.matched } });   // also keeps this worker awake
     });
 
     for (const j of Object.values(jobs)) {

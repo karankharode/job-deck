@@ -135,6 +135,7 @@
 
   const textFields = () => [...document.querySelectorAll('input, textarea, select')].filter((el) => el.getAttribute('aria-hidden') !== 'true' && !/iti__search|recaptcha|captcha/.test(`${el.className} ${el.id}`) && !el.disabled && !el.readOnly && !SKIP.has((el.type || '').toLowerCase()) && (visible(el) || (isCombo(el) && visible(el.closest('[class*="control"]') || el.parentElement))));
   const looksLikeForm = () => { const f = textFields(); return f.length >= 3 && (f.some((el) => el.type === 'email' || /e-?mail/.test(labelOf(el))) || !!document.querySelector('input[type=file]')); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; const beat = () => (calm ? null : sleep(85));
   const mark = (el, color, dash) => { const box = el.closest('.select__control') || el; box.style.outline = `2px ${dash ? 'dashed' : 'solid'} ${color}`; box.style.outlineOffset = '2px'; };
 
   async function fill() {
@@ -154,7 +155,7 @@
         else if (isCombo(el)) ok = await setCombo(el, v, k === 'location' || k === 'country');
         else { if (el.type === 'number') v = (v.match(/[\d.]+/) || [''])[0]; if (v) { setNative(el, v); ok = el.value === v; } }
       }
-      if (ok) { done.push({ el, name }); mark(el, '#5E9C7F'); } else { left.push({ el, name, why: k && !P[k] ? 'not in your setup' : '' }); }
+      if (ok) { done.push({ el, name }); mark(el, '#5E9C7F'); await beat(); } else { left.push({ el, name, why: k && !P[k] ? 'not in your setup' : '' }); }
     }
     // yes / no radio groups
     const groups = {};

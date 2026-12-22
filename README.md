@@ -2,7 +2,7 @@
 
 **Stop applying manually.** Job Deck is a free Chrome extension. Each morning it deals you a few fresh job cards. It fills the application form from your details. You read every answer and press Submit yourself.
 
-Start here: **https://karankharode.github.io/job-deck/**
+Start here: **https://karankharode.com/job-deck/**
 
 ## What it does
 
@@ -27,7 +27,7 @@ Start here: **https://karankharode.github.io/job-deck/**
 
 ## Set it up (five minutes)
 
-1. Download [job-deck.zip](https://karankharode.github.io/job-deck/job-deck.zip) and unzip it. Or clone this repository and use the `extension` folder.
+1. Download [job-deck.zip](https://github.com/karankharode/job-deck/releases/latest/download/job-deck.zip) and unzip it. Or clone this repository and use the `extension` folder.
 2. Open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked**, and choose the folder.
 3. The setup page opens. Fill in the three parts, or press **Copy the prompt**, paste it into Claude, answer its questions and paste Claude's answer back into the Import box.
 4. Press **Save and scan**. The first cards arrive in about half a minute.
@@ -54,6 +54,13 @@ Permissions it asks for: `storage` and `unlimitedStorage` (your details and card
 - Form filling was checked on 22 Dec 2026 on live Greenhouse, Lever and Ashby forms. Forms change, and unusual fields are left for you. Always read the form.
 - It is not in the Chrome Web Store yet, so Chrome shows a Developer mode notice.
 - Fits and Gap is word matching against a list of about 150 skills. It is a hint, not a score of you.
+
+## Releasing a new version
+
+1. Bump `version` in `extension/manifest.json`.
+2. `node tools/build.mjs` rebuilds `docs/job-deck.zip`.
+3. Commit and push. The start page updates by itself (GitHub Pages, also served at karankharode.com/job-deck/).
+4. `gh release create v<version> docs/job-deck.zip`. The download buttons point at the latest release, so GitHub counts the downloads.
 
 ## Thanks
 

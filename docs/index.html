@@ -7,6 +7,11 @@
 <meta name="description" content="A free, open-source Chrome extension. Fresh job cards each morning, forms filled from your details, and you press Submit yourself. Set it up in five minutes.">
 <meta property="og:title" content="Job Deck: stop applying manually">
 <meta property="og:description" content="Fresh job cards each morning. It fills the form. You read it and press Submit.">
+<meta property="og:url" content="https://karankharode.com/job-deck/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://karankharode.com/job-deck/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://karankharode.com/job-deck/">
 <meta name="theme-color" content="#141416">
 <link rel="icon" href="icon.png">
 <style>
@@ -25,8 +30,24 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 .mark i::before{content:"";position:absolute;left:4px;top:-6px;width:13px;height:7px;border-radius:3px 3px 0 0;background:var(--sun)}
 header nav{display:flex;gap:22px;font-size:15px;font-weight:700}
 header nav a{text-decoration:none;color:var(--mute-d)} header nav a:hover{color:var(--paper)}
-.phone{display:none;background:var(--sun);color:var(--ink);font-weight:700;font-size:15px;padding:12px 16px;border-radius:14px;margin:4px 0 8px;gap:12px;align-items:center;justify-content:space-between}
-.phone button{background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.phone{display:none;background:var(--sun);color:var(--ink);padding:18px;border-radius:18px;margin:22px 0 4px}
+.phone b{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.phone span{display:block;font-size:16px;font-weight:600;margin-top:4px}
+.phone div{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.phone button{background:var(--ink);color:var(--paper);border-radius:12px;padding:13px 16px;font-weight:800;font-size:16px}
+.phone button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.chrome{flex-basis:100%;max-width:420px;background:#f1f3f4;color:#3c4043;border-radius:12px;padding:10px 14px;font:600 13px/1.2 system-ui,sans-serif;margin-top:4px}
+.chrome div{display:flex;align-items:center;gap:10px;padding:5px 0}
+.chrome span{font-size:15px;color:#202124;margin-right:auto}
+.chrome em{font-style:normal;display:flex;align-items:center;gap:8px}
+.chrome i{width:30px;height:16px;border-radius:8px;background:#8ab4f8;position:relative}
+.chrome i::after{content:"";position:absolute;right:0;top:-2px;width:20px;height:20px;border-radius:50%;background:#1a73e8}
+.chrome u,.chrome s{text-decoration:none;border:1px solid #dadce0;border-radius:16px;padding:6px 12px;color:#1a73e8;background:#fff;display:flex;align-items:center;gap:8px}
+.chrome s{opacity:.45}
+.chrome u{box-shadow:0 0 0 3px var(--sun)}
+.chrome b{background:var(--sun);color:var(--ink);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px;font-weight:800}
+#see{padding:8px 0 72px}
+video.demo{display:block;width:100%;aspect-ratio:96/65;border-radius:18px;margin-top:26px;background:var(--ink2);box-shadow:0 0 0 2px var(--line)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:46px 0 80px}
 h1{font-weight:800;font-size:clamp(46px,7.4vw,96px);line-height:.96;letter-spacing:-.035em;text-wrap:balance}
@@ -98,7 +119,11 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
   .hero{grid-template-columns:1fr;gap:64px;padding:26px 0 70px}
   .two,ul.rules{grid-template-columns:1fr}
   header nav{display:none}
-  .phone{display:flex}
+  .phone{display:block}
+  .scene{display:none}
+  .hero{gap:0;padding-bottom:8px}
+  #see{padding-top:28px;padding-bottom:56px}
+  .cta .go{display:none}
   .pill{right:6px}
   ol.steps>li{grid-template-columns:1fr;padding:20px} ol.steps .in{grid-column:1}
   section{padding-top:64px}
@@ -112,13 +137,13 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
   <a class="mark" href="#top"><i></i>Job Deck</a>
   <nav><a href="#setup">Set it up</a><a href="#rules">What it will not do</a><a href="#questions">Questions</a><a href="https://github.com/karankharode/job-deck">Code on GitHub</a></nav>
 </header>
-<div class="phone"><span>You are on a phone. Job Deck runs in Chrome on a computer.</span><button type="button" data-copy-link>Copy link</button></div>
 
 <div class="hero" id="top">
   <div>
     <h1>Stop applying manually.</h1>
-    <p class="lede">Job Deck is a free Chrome extension. Each morning it deals you a few fresh job cards. It fills the form from your details. You read every answer and press Submit yourself.</p>
-    <div class="cta"><a class="btn go" href="job-deck.zip" download>Get the extension</a><a class="btn line" href="#setup">Set it up in five minutes</a></div>
+    <p class="lede">This is the setup from my Reel, packed into one free Chrome extension. Every morning it deals you a few fresh job cards and fills the form from your details. You read every answer and press Submit yourself.</p>
+    <div class="phone"><b>You are on a phone.</b><span>Job Deck runs in Chrome on a computer. Send yourself this link and open it there.</span><div><button type="button" data-share>Send it to my computer</button><button type="button" class="alt" data-copy-link>Copy link</button></div></div>
+    <div class="cta"><a class="btn go" href="https://github.com/karankharode/job-deck/releases/latest/download/job-deck.zip">Get the extension</a><a class="btn line" href="#setup">Set it up in five minutes</a></div>
     <p class="fine">Free. Open source. No account. Your details never leave your browser.</p>
   </div>
   <div class="scene" aria-label="What a job card looks like">
@@ -126,13 +151,19 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
       <div class="tab">New today</div>
       <h2>AI Engineer, Agent Tuning</h2>
       <p class="org">Customer-support AI company · Bengaluru, hybrid · posted 3 days ago</p>
-      <div class="rows"><div class="fit"><b>Fits</b><span>Python, LLMs, RAG, Tool calling, Evals</span></div><div class="gap"><b>Gap</b><span>SQL, NLP · asks 5+ years, you have 5</span></div></div>
+      <div class="rows"><div class="fit"><b>Fits</b><span>Python, LLMs, RAG, Evals · asks 5+ years, you have 5</span></div><div class="gap"><b>Gap</b><span>SQL, NLP</span></div></div>
       <div class="note"><small>Your note, ready to paste</small>I built a streaming AI assistant used by 10K paying customers, and cut its cost per request by 10%. I would like to bring that to this role.</div>
       <div class="acts"><span class="g">Copy note</span><span class="y">Open apply page</span></div>
     </div>
     <div class="pill"><b></b>Job Deck<span>Fill from my profile</span></div>
   </div>
 </div>
+
+<section id="see"><div class="narrow">
+  <h2 class="big">Watch it work</h2>
+  <p class="sub">Fifty seconds, no sound. A made-up profile, real listings, company names blurred.</p>
+  <video class="demo" src="demo.mp4" poster="demo.jpg" controls muted loop playsinline preload="none" aria-label="Screen recording: a scan deals five job cards, then one press fills a practice application form"></video>
+</div></section>
 
 <div class="count">
   <div>242<small>companies on the starter list</small></div>
@@ -141,12 +172,13 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
   <p>Counted on 22 Dec 2026. A full scan took 23 seconds on a normal laptop. The card above is a sample.</p>
 </div>
 
+
 <section id="setup"><div class="narrow">
   <h2 class="big">Set it up in five minutes</h2>
   <p class="sub">You need Chrome, Edge or Brave on a computer. Nothing to buy and nothing to sign up for.</p>
   <ol class="steps">
-    <li><div><h3>Download it and unzip it</h3><p>You get a folder called job-deck. Keep it somewhere it can stay, like Documents.</p></div><div class="in"><a class="btn go small" href="job-deck.zip" download>Download job-deck.zip</a></div></li>
-    <li><div><h3>Load it into Chrome</h3><p>Open the extensions page. Turn on Developer mode, top right. Press Load unpacked and choose the job-deck folder.</p></div><div class="in"><span class="code">chrome://extensions</span><button class="copy" type="button" data-copy="chrome://extensions">Copy</button></div></li>
+    <li><div><h3>Download it and unzip it</h3><p>You get a folder called job-deck. Keep it somewhere it can stay, like Documents.</p></div><div class="in"><a class="btn go small" href="https://github.com/karankharode/job-deck/releases/latest/download/job-deck.zip">Download job-deck.zip</a></div></li>
+    <li><div><h3>Load it into Chrome</h3><p>Open the extensions page. Turn on Developer mode, top right. Press Load unpacked and choose the job-deck folder.</p></div><div class="in"><span class="code">chrome://extensions</span><button class="copy" type="button" data-copy="chrome://extensions">Copy</button><div class="chrome" aria-hidden="true"><div><span>Extensions</span><em>Developer mode<i></i><b>1</b></em></div><div><u>Load unpacked<b>2</b></u><s>Pack extension</s><s>Update</s></div></div></div></li>
     <li><div><h3>Tell it what you want</h3><p>The setup page opens by itself. Fill in three short parts: the roles you want, your details for the forms, and the answers you give often. Or let Claude interview you and fill it in: copy the prompt, paste it into Claude, and paste Claude's answer back.</p></div><div class="in"><button class="copy" type="button" id="copyPrompt">Copy the Claude prompt</button><a class="copy" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none">Open Claude</a></div></li>
     <li><div><h3>Press Save and scan</h3><p>It reads the public job feeds of the companies on the list, keeps what matches your roles and places, and deals your first cards. About half a minute.</p></div></li>
     <li><div><h3>Try the practice form, then a real card</h3><p>The practice form is inside the extension and sends nothing. On a real card: Open apply page, press Fill from my profile, read every answer, fix what needs fixing, and press Submit yourself.</p></div></li>
@@ -187,9 +219,11 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
   <details><summary>Where do the job cards come from?</summary><p>From the public job feeds that companies publish through Greenhouse, Lever and Ashby. These are the same feeds their own careers pages use, so a listing that closes disappears from the feed and its card is marked closed. You can add any company on those three systems by pasting its careers link.</p></details>
   <details><summary>What about LinkedIn, Naukri or other sites?</summary><p>Job Deck does not read or scrape them. Paste any job link into the deck to keep it as a card, or press Save this job in the toolbar while you look at a posting. On any site, the toolbar button Fill this page tries to fill the form in front of you. It works best on Greenhouse, Lever and Ashby forms.</p></details>
   <details><summary>How good is the form filling?</summary><p>In my tests on 22 Dec 2026 it filled 6 to 14 fields per form and attached the CV on Greenhouse, Lever and Ashby. It leaves open questions, unusual dropdowns and anything it is not sure about, and lists them for you. Always read the form.</p></details>
+  <details><summary>What can it see in my browser?</summary><p>Three things. The public job feeds of Greenhouse, Lever and Ashby. The application pages on those three sites. And a page where you press Fill this page yourself. It cannot read your other tabs, your history or your passwords. Chrome shows you this list when you load it.</p></details>
   <details><summary>Is it really free?</summary><p>Yes. No plan, no trial, no key. It does not call any paid AI service. The Claude parts are optional and use your own Claude.</p></details>
   <details><summary>Does it work on a phone?</summary><p>No. It is a desktop browser extension for Chrome, Edge and Brave.</p></details>
   <details><summary>You showed a bigger system in the Reel. What is that?</summary><p>For my own search I also use career-ops, an open-source tool by Santiago Fernández that runs in a terminal with Claude Code. It scores listings and tailors a CV for each one. It is powerful and takes longer to set up. Job Deck is the part I packaged so you can start today: <a href="https://github.com/career-ops-hq/career-ops">career-ops on GitHub</a>.</p></details>
+  <details><summary>Something broke, or it skipped a field it should fill?</summary><p>Tell me. <a href="https://github.com/karankharode/job-deck/issues/new">Open an issue on GitHub</a> or message me on <a href="https://www.instagram.com/kk4.de.ai/">Instagram</a>. Say which site and which field. I fix what most people hit first.</p></details>
   </div>
 </div></section>
 
@@ -197,14 +231,21 @@ footer{margin-top:100px;border-top:2px solid var(--line);padding:30px 0 60px;col
 </div>
 <div class="toast" role="status"></div>
 <script>
+const LINK = 'https://karankharode.com/job-deck/';
 const toast = (m) => { const t = document.querySelector('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); };
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); } };
 let PROMPT = null; fetch('setup-prompt.md').then((r) => (r.ok ? r.text() : null)).then((t) => { PROMPT = t; }).catch(() => {});
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy],[data-copy-link],#copyPrompt'); if (!b) return;
   if (b.id === 'copyPrompt') { if (PROMPT) { await copy(PROMPT); toast('Prompt copied. Paste it into Claude.'); } else toast('Could not load the prompt. It is also on the setup page of the extension.'); return; }
-  await copy(b.hasAttribute('data-copy-link') ? location.href : b.dataset.copy); toast('Copied.');
+  await copy(b.hasAttribute('data-copy-link') ? LINK : b.dataset.copy); toast(b.hasAttribute('data-copy-link') ? 'Link copied. Paste it into a note or a mail to yourself.' : 'Copied.');
 });
+document.querySelector('[data-share]')?.addEventListener('click', async () => {
+  if (navigator.share) { try { await navigator.share({ title: 'Job Deck', text: 'Open this on a computer, in Chrome', url: LINK }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  location.href = 'mailto:?subject=' + encodeURIComponent('Job Deck: open this on your computer') + '&body=' + encodeURIComponent('Open this in Chrome on your computer:\n' + LINK);
+});
+const demo = document.querySelector('video.demo');
+if (demo && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) demo.play().catch(() => {}); else demo.pause(); }), { threshold: 0.5 }).observe(demo);
 </script>
 </body>
 </html>
