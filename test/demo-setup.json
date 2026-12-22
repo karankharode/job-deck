@@ -1,0 +1,16 @@
+{
+  "jobdeck": 1,
+  "prefs": { "titles": ["AI Engineer", "Software Engineer", "Full Stack", "Product Engineer", "Forward Deployed", "Applied AI"], "avoid": ["Intern", "Internship", "Principal", "Director", "Manager", "Staff"], "places": ["India", "Bengaluru", "Bangalore"], "remote": "mine", "maxAgeDays": 30, "dailyCap": 5 },
+  "profile": {
+    "fullName": "Maya Rao", "first": "Maya", "last": "Rao", "email": "maya.rao@example.com", "phone": "+91 98765 43210", "location": "Bengaluru", "country": "India",
+    "linkedin": "https://www.linkedin.com/in/maya-rao-demo", "github": "https://github.com/maya-rao-demo", "portfolio": "https://mayarao.example.com",
+    "company": "Northwind Labs", "title": "Software Engineer", "years": "5",
+    "headline": "Software engineer, 5 years. Shipped an AI assistant used by 10K paying customers",
+    "pitch": "I am a software engineer with 5 years of shipping products end to end. Most recently I built an AI assistant used by 10K paying customers, with streaming responses, RAG and tool calling in Python and TypeScript. I would like to bring that to the {role} role at {company}. I care about small releases, tests, and plain handovers.",
+    "skills": ["Python", "TypeScript", "React", "Node.js", "LLMs", "RAG", "Tool calling", "Google Cloud", "Docker", "SQL", "REST APIs", "CI/CD"],
+    "cvText": "Maya Rao. Software Engineer, Northwind Labs, 2022 to now. Built an AI assistant with Python LLM microservices on Google Cloud: streaming, RAG over customer data, tool calling, guardrails and prompt engineering. React and TypeScript front end, Node.js services, PostgreSQL, Docker, GitHub Actions. Earlier: full stack engineer, 2020 to 2022, React, Next.js, REST APIs, Jest tests.",
+    "notice": "30 days", "salary": "", "auth": "Yes", "sponsor": "No", "hear": "Company careers page",
+    "answers": [ { "q": "relocate|relocation", "a": "Yes" } ]
+  },
+  "companies": [ { "name": "Notion", "careers_url": "https://jobs.ashbyhq.com/notion" }, { "name": "Made Up Co", "careers_url": "https://jobs.lever.co/this-board-does-not-exist-zz9" }, { "name": "Workday Shop", "careers_url": "https://example.wd1.myworkdayjobs.com/careers" } ]
+}

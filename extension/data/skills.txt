@@ -1,0 +1,148 @@
+# One skill per line: Display name|other spelling|other spelling
+# A card's "Fits" are the skills a posting names that your CV also names. "Gap" is the rest.
+Python
+JavaScript|java script
+TypeScript|type script
+Java
+C++|cpp
+C#|c sharp|csharp
+Go (Golang)|golang
+Rust
+Ruby|ruby on rails|rails
+PHP|laravel|symfony
+Swift|swiftui
+Kotlin
+Scala
+Elixir
+Dart
+SQL|mysql|postgresql|postgres|sql server
+NoSQL|mongodb|dynamodb|cassandra
+React|react.js|reactjs
+Next.js|nextjs
+Vue|vue.js|vuejs|nuxt
+Angular
+Svelte|sveltekit
+Node.js|nodejs|node js
+Django
+FastAPI
+Flask
+Spring Boot|spring
+NestJS|nest.js
+.NET|dotnet|asp.net
+GraphQL
+REST APIs|rest api|restful
+gRPC
+HTML/CSS|html|css
+Tailwind|tailwindcss
+Flutter
+React Native
+iOS
+Android
+AWS|amazon web services
+Google Cloud|gcp|google cloud platform
+Azure
+Kubernetes|k8s
+Docker|containers|containerization
+Terraform|infrastructure as code
+CI/CD|continuous integration|github actions|jenkins
+Linux
+Microservices|micro services
+Distributed systems
+System design
+Kafka
+Redis
+Elasticsearch|opensearch
+Spark|pyspark
+Airflow
+dbt
+Snowflake
+BigQuery
+Databricks
+ETL|data pipelines|data pipeline
+Data modeling|data modelling
+Machine learning|ml models
+Deep learning
+PyTorch
+TensorFlow
+scikit-learn|sklearn
+NLP|natural language processing
+Computer vision
+LLMs|llm|large language model|large language models
+RAG|retrieval augmented|retrieval-augmented
+AI agents|agentic|agent frameworks|multi-agent
+Prompt engineering|prompting|prompt design
+Evals|evaluation harness|llm evaluation|eval suite|evaluations
+Fine-tuning|fine tuning|finetuning
+Vector databases|vector database|vector search|embeddings
+LangChain|langgraph
+MCP|model context protocol
+Tool calling|function calling
+Guardrails
+Voice AI|speech to text|text to speech|telephony|speech-to-text|text-to-speech
+MLOps|model deployment|model serving
+Observability|datadog|grafana|prometheus
+Test automation|unit tests|playwright|cypress|jest|pytest
+Application security|appsec|security engineering
+Blockchain|web3|smart contracts|smart contract
+Solidity
+Product management|product manager|product roadmap|roadmap
+Product strategy
+User research|customer interviews|usability testing
+A/B testing|experimentation
+Product analytics|amplitude|mixpanel
+Agile|scrum|kanban
+Jira
+Stakeholder management|stakeholders
+Project management|program management
+Figma
+UX design|ux|user experience
+UI design|visual design|interface design
+Design systems|design system
+Prototyping|prototypes
+Interaction design
+Motion design|animation
+Brand design|branding
+Copywriting|copy writing
+Content strategy|content marketing
+SEO
+Paid ads|performance marketing|google ads|meta ads|ppc
+Email marketing|lifecycle marketing|crm campaigns
+Social media
+Growth marketing
+Marketing analytics|attribution
+HubSpot
+Salesforce
+Quota-carrying sales|quota|closing deals
+Outbound|cold outreach|prospecting
+Account management|account executive
+Customer success|renewals|churn
+Solutions engineering|sales engineering|pre-sales|presales
+Technical writing|documentation
+Customer support|support tickets|zendesk|intercom
+Negotiation
+Partnerships
+Financial modeling|financial modelling
+FP&A|budgeting|forecasting
+Accounting|bookkeeping|gaap|ifrs
+Excel|spreadsheets|google sheets
+Tableau
+Power BI
+Looker
+Statistics|statistical
+Data analysis|data analyst
+Data visualization|data visualisation|dashboards
+Recruiting|talent acquisition
+HR operations|people operations|hris
+Process improvement
+Supply chain|logistics|procurement
+Compliance|sox|gdpr|soc 2|iso 27001
+Risk management
+People management|managing a team|team lead|direct reports
+Mentoring
+Public speaking|presentations
+Healthcare (HIPAA)|hipaa|clinical
+Payments|fintech
+E-commerce|ecommerce
+SaaS|b2b saas
+Early-stage startups|early-stage|0 to 1|zero to one
+Open source

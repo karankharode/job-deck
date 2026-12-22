@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Job Deck",
+  "version": "0.1.0",
+  "description": "Fresh job cards every morning. It fills the form from your details. You read it and press Submit.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Job Deck" },
+  "options_page": "setup.html",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "activeTab", "scripting"],
+  "host_permissions": ["https://boards-api.greenhouse.io/*", "https://api.lever.co/*", "https://api.ashbyhq.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://job-boards.greenhouse.io/*", "https://boards.greenhouse.io/*", "https://job-boards.eu.greenhouse.io/*", "https://jobs.lever.co/*", "https://jobs.eu.lever.co/*", "https://jobs.ashbyhq.com/*"],
+      "js": ["fill.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

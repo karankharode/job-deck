@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Deck setup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="ui.css">
+<style>
+body{padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.lede{margin-top:14px;font-size:18px;color:var(--mute-d);max-width:56ch}
+.doors{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.door{border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start}
+.door.claude{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.door h2{font-size:20px;font-weight:800}
+.door p{font-size:15px;line-height:1.45}
+.door.claude p{color:#3d3b36}
+.door ol{padding-left:20px;font-size:15px;display:grid;gap:4px;color:#3d3b36}
+.door textarea{width:100%;min-height:76px;border-radius:10px;border:2px solid var(--rule);background:#fff;color:var(--ink);padding:10px;font:500 13px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+.door .btn.dark{background:var(--ink);color:var(--paper)}
+.door .rowb{display:flex;gap:8px;flex-wrap:wrap}
+#importMsg{font-size:14px;font-weight:700;color:var(--warn);white-space:pre-wrap}
+#importMsg.ok{color:#2f6b50}
+section.step{margin-top:54px;display:grid;gap:20px}
+section.step>h2{font-size:26px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+section.step>h2 i{font-style:normal;font-size:15px;font-weight:800;color:var(--ink);background:var(--sun);border-radius:7px;padding:2px 9px;translate:0 -3px}
+section.step>p{color:var(--mute-d);margin-top:-12px;max-width:62ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute-d)}
+.qa{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
+.qa input{background:var(--ink2);border:2px solid var(--line);border-radius:10px;height:42px;padding:0 12px;font-size:14px;min-width:0}
+.qa input:focus{outline:0;border-color:var(--sun)}
+.qa button{width:36px;height:36px;border-radius:8px;color:var(--mute-d);font-size:18px}
+.qa button:hover{background:var(--ink2);color:var(--paper)}
+.mine{display:grid;gap:6px;font-size:15px}
+.mine div{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--ink2);border-radius:10px;padding:8px 12px}
+.addco{display:flex;gap:8px}
+.addco input{flex:1;background:var(--ink2);border:2px solid var(--line);border-radius:12px;height:46px;padding:0 14px;font-size:15px;min-width:0}
+.addco input:focus{outline:0;border-color:var(--sun)}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,20,22,.94);backdrop-filter:blur(8px);border-top:2px solid var(--line);padding:14px 0}
+.savebar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.savebar .sp{flex:1;font-size:14px;color:var(--mute-d);min-width:160px}
+label.tog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
+label.tog input{accent-color:var(--sun);width:18px;height:18px}
+.quiet{color:var(--mute-d);font-size:14px}
+@media (max-width:640px){.doors,.two,.three{grid-template-columns:1fr}.qa{grid-template-columns:1fr 1fr auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="mark"><i></i>Job Deck</div><a class="link" href="deck.html">Open the deck</a></header>
+
+<h1>Tell it once. It remembers for every form.</h1>
+<p class="lede">Everything you type here stays in this browser. Nothing is sent to a server. Job Deck never presses Submit: you read every form and send it yourself.</p>
+
+<div class="doors">
+  <div class="door claude">
+    <h2>Let Claude set it up</h2>
+    <ol><li>Copy the prompt and paste it into Claude.</li><li>Answer its questions. It reads your CV first.</li><li>Paste what it gives you here.</li></ol>
+    <div class="rowb"><button class="btn dark small" id="copyPrompt" type="button">Copy the prompt</button><a class="btn small" style="border:2px solid var(--ink)" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+    <textarea id="importBox" placeholder="Paste Claude's answer here" aria-label="Paste Claude's answer here"></textarea>
+    <div class="rowb"><button class="btn dark small" id="importBtn" type="button">Import</button><label class="btn small" style="border:2px solid var(--ink);cursor:pointer">Load a setup file<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+    <p id="importMsg" role="status"></p>
+  </div>
+  <div class="door">
+    <h2>Or fill it in yourself</h2>
+    <p style="color:var(--mute-d)">Three short parts below: what you want, who you are, and the answers you give often. Save at the bottom and the first scan starts.</p>
+    <p style="color:var(--mute-d)">Want to see the form filling first? Save your details, then open the practice form. Nothing on it is sent anywhere.</p>
+    <a class="btn line small" href="practice.html" target="_blank" style="justify-self:start">Open the practice form</a>
+  </div>
+</div>
+
+<section class="step">
+  <h2><i>1</i>What you want</h2>
+  <div class="field"><span class="lab">Roles you want</span><small>A listing becomes a card when its title contains one of these. Short phrases work best.</small><div id="titles"></div></div>
+  <div class="field"><span class="lab">Titles to skip</span><small>A listing is dropped when its title contains one of these.</small><div id="avoid"></div></div>
+  <div class="field"><span class="lab">Places you accept</span><small>Cities or countries, as listings write them. Leave empty for anywhere.</small><div id="places"></div></div>
+  <div class="three">
+    <div class="field"><label for="remote">Remote jobs</label><select id="remote"><option value="mine">Open to my places or to anyone</option><option value="any">Any remote job</option><option value="none">No remote jobs</option></select></div>
+    <div class="field"><label for="maxAgeDays">Oldest posting</label><select id="maxAgeDays"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="365">Any age</option></select></div>
+    <div class="field"><label for="dailyCap">Cards each day</label><select id="dailyCap"><option>3</option><option>5</option><option>8</option><option>10</option></select></div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><i>2</i>Who you are</h2>
+  <p>Job Deck types these into application forms for you. Leave out anything you would rather type yourself.</p>
+  <div class="two">
+    <div class="field"><label for="fullName">Full name</label><input type="text" id="fullName" autocomplete="off"></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="off"></div>
+    <div class="field"><label for="phone">Phone, with country code</label><input type="tel" id="phone" autocomplete="off"></div>
+    <div class="field"><label for="location">City</label><input type="text" id="location" autocomplete="off"></div>
+    <div class="field"><label for="country">Country</label><input type="text" id="country" autocomplete="off"></div>
+    <div class="field"><label for="years">Years of experience</label><input type="text" id="years" inputmode="numeric" autocomplete="off"></div>
+    <div class="field"><label for="company">Current or last company</label><input type="text" id="company" autocomplete="off"></div>
+    <div class="field"><label for="title">Current or last title</label><input type="text" id="title" autocomplete="off"></div>
+    <div class="field"><label for="linkedin">LinkedIn link</label><input type="url" id="linkedin" autocomplete="off"></div>
+    <div class="field"><label for="github">GitHub link</label><input type="url" id="github" autocomplete="off"></div>
+  </div>
+  <div class="field"><label for="portfolio">Website or portfolio</label><input type="url" id="portfolio" autocomplete="off"></div>
+  <div class="field"><span class="lab">Your CV file</span><small>Attached to forms that ask for one. Kept in this browser only. PDF, up to 4 MB.</small>
+    <div class="file"><label class="btn line small" style="cursor:pointer">Choose file<input type="file" id="resumeFile" accept=".pdf,.doc,.docx,application/pdf" hidden></label><span id="resumeName">No file yet</span><button class="link" id="resumeDrop" type="button" hidden>Remove</button></div></div>
+  <div class="field"><label for="cvText">Your CV as text</label><small>Paste the whole thing. Cards compare each posting against it to show what fits and what is missing.</small><textarea id="cvText" style="min-height:160px"></textarea></div>
+  <div class="field"><span class="lab">Skills and tools</span><small>Optional. Add ones your CV text does not spell out.</small><div id="skills"></div></div>
+  <div class="field"><label for="headline">One line about you</label><input type="text" id="headline" maxlength="140" autocomplete="off" placeholder="What you do, and your strongest proof"></div>
+  <div class="field"><label for="pitch">Your short note</label><small>60 to 90 words, shown on every card to copy into "why are you interested" boxes. Write {role} and {company} where those names go. Only true things.</small><textarea id="pitch"></textarea></div>
+</section>
+
+<section class="step">
+  <h2><i>3</i>Answers you give often</h2>
+  <p>Leave any of these empty and Job Deck leaves that question for you.</p>
+  <div class="two">
+    <div class="field"><label for="notice">Notice period or start date</label><input type="text" id="notice" autocomplete="off" placeholder="Immediately, or 30 days"></div>
+    <div class="field"><label for="salary">Expected pay</label><input type="text" id="salary" autocomplete="off"></div>
+    <div class="field"><label for="auth">Allowed to work where you apply</label><select id="auth"><option value="">Ask me each time</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label for="sponsor">Need visa sponsorship</label><select id="sponsor"><option value="">Ask me each time</option><option>Yes</option><option>No</option></select></div>
+  </div>
+  <div class="field"><label for="hear">How you heard about the job</label><input type="text" id="hear" autocomplete="off" placeholder="Company careers page"></div>
+  <div class="field"><span class="lab">Your own questions</span><small>Left: words the question contains, split with | . Right: your answer.</small><div id="answers" style="display:grid;gap:8px"></div><button class="btn line small" id="addQa" type="button" style="justify-self:start">Add a question</button></div>
+</section>
+
+<section class="step">
+  <h2><i>4</i>Companies it watches</h2>
+  <label class="tog"><input type="checkbox" id="useStarter"><span id="starterLine">Watch the starter list</span></label>
+  <p class="quiet" id="starterNote" style="margin-top:-12px"></p>
+  <div class="field"><span class="lab">Add a company</span><small>Paste its careers link. Job Deck can read boards on Greenhouse, Lever and Ashby.</small>
+    <form class="addco" id="addCo"><input type="url" id="coUrl" placeholder="https://jobs.ashbyhq.com/company" aria-label="Careers link"><button class="btn line small" style="height:46px">Add</button></form></div>
+  <div class="mine" id="mine"></div>
+</section>
+
+<p class="quiet" style="margin-top:44px"><button class="link" id="exportBtn" type="button">Save my setup as a file</button> · <button class="link" id="wipeBtn" type="button">Erase everything Job Deck has stored</button></p>
+</div>
+
+<div class="savebar"><div class="wrap"><span class="sp" id="saveMsg">Changes are saved when you press the button.</span><button class="btn line" id="saveOnly" type="button">Save</button><button class="btn go" id="saveScan" type="button">Save and scan</button></div></div>
+<script type="module" src="setup.js"></script>
+</body>
+</html>

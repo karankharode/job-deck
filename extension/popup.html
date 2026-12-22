@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Deck</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+body{width:320px;padding:16px;display:grid;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.n{font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.05;color:var(--sun)}
+.n small{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mute-d);margin-top:4px}
+.btn{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#msg{font-size:13px;color:var(--mute-d);min-height:18px;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="top"><div class="mark"><i></i>Job Deck</div><a class="link" href="setup.html" target="_blank">Setup</a></div>
+<div class="n" id="n">0<small>fresh for today</small></div>
+<button class="btn go" id="deck" type="button">Open my deck</button>
+<div class="two"><button class="btn line small" id="fill" type="button">Fill this page</button><button class="btn line small" id="save" type="button">Save this job</button></div>
+<p id="msg" role="status"></p>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

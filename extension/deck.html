@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Deck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="ui.css">
+<style>
+body{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr}
+header{display:flex;align-items:center;gap:20px;padding:18px 28px 10px;flex-wrap:wrap}
+header .sp{flex:1}
+.run{padding:6px 28px 0;display:flex;align-items:baseline;gap:8px 26px;flex-wrap:wrap}
+.run .n{font-weight:800;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;line-height:1.1}
+.run .n small{font-weight:600;font-size:.42em;letter-spacing:0;color:var(--mute-d);margin-left:8px}
+.run .n.new{color:var(--sun)} .run .n.new small{color:var(--sun);opacity:.85}
+.run .n.gone{color:var(--mute-d)}
+.run .when{flex-basis:100%;font-size:13px;color:var(--mute-d)}
+.bar{height:4px;background:var(--ink2);border-radius:2px;overflow:hidden;margin:10px 28px 0}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+main{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:28px;padding:20px 28px 40px;align-items:start}
+nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:8px}
+nav.tabs button{padding:9px 10px 10px;font-weight:700;font-size:14px;color:var(--mute-d);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--paper);border-color:var(--sun)}
+nav.tabs button span{font-weight:600;opacity:.7;margin-left:4px}
+.rows{display:grid;max-height:calc(100vh - 250px);overflow:auto;padding-right:4px}
+.rows button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 10px;border-radius:10px;font-size:15px}
+.rows button:hover{background:var(--ink2)}
+.rows button[aria-current=true]{background:var(--paper);color:var(--ink)}
+.rows .dot{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.rows .dot.started{background:none;border:2px solid var(--sun)} .rows .dot.saved{background:var(--sage-l)} .rows .dot.applied{background:var(--sage)} .rows .dot.closed,.rows .dot.skipped{background:var(--line)}
+.rows .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.rows .t em{font-style:normal;font-weight:500;opacity:.7}
+.rows .a{font-size:13px;opacity:.65;white-space:nowrap}
+.stage{max-width:640px;position:sticky;top:16px}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:28px;color:var(--mute-d);font-size:16px;display:grid;gap:14px;justify-items:start}
+.empty b{color:var(--paper);font-size:20px;font-weight:800}
+.keys{margin-top:16px;font-size:13px;color:var(--mute-d)}
+.keys kbd{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:5px;padding:0 5px;margin-right:3px;color:var(--paper)}
+.paste{display:flex;gap:8px;margin-top:14px}
+.paste input{flex:1;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--ink2);padding:0 12px;font-size:14px}
+.paste input:focus{outline:0;border-color:var(--sun)}
+label.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute-d);cursor:pointer}
+label.tog input{accent-color:var(--sun);width:16px;height:16px}
+@media (max-width:860px){main{grid-template-columns:1fr}.rows{max-height:260px}.stage{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><i></i>Job Deck</div>
+  <div class="sp"></div>
+  <label class="tog" title="Blurs company names while you record your screen"><input type="checkbox" id="blur">Blur company names</label>
+  <a class="link" href="practice.html" target="_blank">Practice form</a>
+  <a class="link" href="setup.html">Setup</a>
+  <button class="btn line small" id="scan" type="button">Scan now</button>
+</header>
+<section>
+  <div class="run" id="run"></div>
+  <div class="bar" id="bar" hidden><i></i></div>
+</section>
+<main>
+  <div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Card piles"></nav>
+    <div class="rows" id="rows"></div>
+    <form class="paste" id="paste"><input id="url" type="url" placeholder="Paste a job link to add a card" aria-label="Paste a job link to add a card"><button class="btn line small">Add</button></form>
+  </div>
+  <div class="stage">
+    <div id="stage"></div>
+    <p class="keys" id="keys"><kbd>↑</kbd><kbd>↓</kbd>move &nbsp; <kbd>O</kbd>open &nbsp; <kbd>C</kbd>copy note &nbsp; <kbd>S</kbd>save &nbsp; <kbd>X</kbd>skip &nbsp; <kbd>A</kbd>applied</p>
+  </div>
+</main>
+<script type="module" src="deck.js"></script>
+</body>
+</html>
